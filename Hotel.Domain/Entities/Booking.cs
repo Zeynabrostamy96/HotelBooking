@@ -1,4 +1,5 @@
-﻿using System;
+﻿using HotelBooking.Domain.Entities;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -13,14 +14,14 @@ namespace HotelBooking.Domain
         public Guid Id { get; private set; }
         public DateTime StartDate { get; private set; }
         public DateTime EndDate { get; private set; }
-        public int RoomId { get; private set; }
+        public Guid RoomId { get; private set; }
 
         public Booking()
         {
             
         }
 
-        public Booking(DateTime startDate, DateTime endDate, int roomId)
+        public Booking(DateTime startDate, DateTime endDate, Guid roomId)
         {
             Id = Guid.NewGuid();
             StartDate = startDate;
@@ -28,7 +29,7 @@ namespace HotelBooking.Domain
             RoomId = roomId;
         }
 
-        public static Booking Create(DateTime startDate, DateTime endDate, int roomId)
+        public static Booking Create(DateTime startDate, DateTime endDate, Guid roomId)
         {
             if (endDate <= startDate)
                 throw new ArgumentException("End date must be after start date.");
@@ -41,10 +42,7 @@ namespace HotelBooking.Domain
             return StartDate < other.EndDate && EndDate > other.StartDate;
         }
 
-        #region Navigation
-        [ForeignKey(nameof(RoomId))]
-        public Room Room { get; set; }
-        #endregion
+      
 
 
 

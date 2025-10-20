@@ -5,14 +5,16 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace HotelBooking.Domain
+namespace HotelBooking.Domain.Entities
 {
     public class Room
     {
-        [Key]
-        public int Id { get; set; }
+     
+        public Guid Id { get; set; }
         public string Name { get; set; }
         public int Capacity { get; set; }
+
+        private readonly List<Booking> _bookings = new();
 
         public void AddBooking(Booking booking)
         {
@@ -22,11 +24,7 @@ namespace HotelBooking.Domain
             _bookings.Add(booking);
         }
 
-        #region Navigation
-        public virtual ICollection<Booking> Bookings { get; set; }
-
-        #endregion
-
+      
 
 
     }
