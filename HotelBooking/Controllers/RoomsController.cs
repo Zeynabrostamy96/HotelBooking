@@ -1,3 +1,5 @@
+using HotelBooking.Application.DTos;
+using HotelBooking.Application.Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HotelBooking.Controllers

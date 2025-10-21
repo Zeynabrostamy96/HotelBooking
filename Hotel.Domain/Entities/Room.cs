@@ -1,20 +1,22 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace HotelBooking.Domain.Entities
+﻿namespace HotelBooking.Domain.Entities
 {
     public class Room
     {
-     
-        public Guid Id { get; set; }
-        public string Name { get; set; }
-        public int Capacity { get; set; }
+
+        public Guid Id { get; private set; }
+        public string Name { get; private set; }
+        public int Capacity { get; private set; }
 
         private readonly List<Booking> _bookings = new();
+        public IReadOnlyCollection<Booking> Bookings => _bookings.AsReadOnly();
+
+        public Room(Guid id, string name, int capacity)
+        {
+            Id = id;
+            Name = name;
+            Capacity = capacity;
+        }
+
 
         public void AddBooking(Booking booking)
         {
@@ -24,7 +26,7 @@ namespace HotelBooking.Domain.Entities
             _bookings.Add(booking);
         }
 
-      
+
 
 
     }

@@ -6,5 +6,5 @@ using System.Threading.Tasks;
 
 namespace HotelBooking.Application.DTos
 {
-    public record BookRoomRequest(DateTime StartDate, DateTime EndDate);
+    public record BookRoomRequest( DateTime StartDate, DateTime EndDate);
 }

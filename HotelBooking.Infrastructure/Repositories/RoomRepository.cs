@@ -1,4 +1,5 @@
-﻿using System;
+﻿using HotelBooking.Domain.Entities;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -23,6 +24,12 @@ namespace HotelBooking.Infrastructure.Repositories
         public Room GetById(Guid id)
         {
             return _rooms.Where(r => r.Id == id).FirstOrDefault();
+        }
+
+        public List<Booking> GetRoomBookings(Guid roomId)
+        {
+            var room = _rooms.Where(r => r.Id == roomId).FirstOrDefault();
+            return room.Bookings.ToList();
         }
     }
 }

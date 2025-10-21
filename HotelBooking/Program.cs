@@ -1,7 +1,11 @@
+using HotelBooking.Application.Services;
+using HotelBooking.Infrastructure.Repositories;
+using Microsoft.AspNetCore.Diagnostics;
+
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddSingleton<IRoomRepository, RoomRepository>();
-builder.Services.AddScoped<IRoomService, RoomService>();
+builder.Services.AddTransient<IRoomRepository, RoomRepository>();
+builder.Services.AddTransient<IRoomService, RoomService>();
 // Add services to the container.
 
 builder.Services.AddControllers();
@@ -17,6 +21,28 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+app.UseExceptionHandler(errorApp =>
+{
+    errorApp.Run(async context =>
+    {
+        context.Response.StatusCode = 400;
+        context.Response.ContentType = "application/json";
+
+        var exceptionHandlerPathFeature = context.Features.Get<IExceptionHandlerPathFeature>();
+        if (exceptionHandlerPathFeature?.Error is ArgumentException argEx)
+        {
+            await context.Response.WriteAsJsonAsync(new { error = argEx.Message });
+        }
+        else if (exceptionHandlerPathFeature?.Error is InvalidOperationException invalidOpEx)
+        {
+            await context.Response.WriteAsJsonAsync(new { error = invalidOpEx.Message });
+        }
+        else
+        {
+            await context.Response.WriteAsJsonAsync(new { error = "An unexpected error occurred." });
+        }
+    });
+});
 
 app.UseHttpsRedirection();
 

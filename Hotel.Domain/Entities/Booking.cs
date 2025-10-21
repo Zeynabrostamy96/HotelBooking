@@ -1,16 +1,10 @@
-﻿using HotelBooking.Domain.Entities;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.ComponentModel.DataAnnotations;
 
-namespace HotelBooking.Domain
+namespace HotelBooking.Domain.Entities
 {
     public class Booking
     {
+     
         public Guid Id { get; private set; }
         public DateTime StartDate { get; private set; }
         public DateTime EndDate { get; private set; }
@@ -18,7 +12,7 @@ namespace HotelBooking.Domain
 
         public Booking()
         {
-            
+
         }
 
         public Booking(DateTime startDate, DateTime endDate, Guid roomId)
@@ -34,7 +28,7 @@ namespace HotelBooking.Domain
             if (endDate <= startDate)
                 throw new ArgumentException("End date must be after start date.");
 
-            return new Booking(startDate, endDate ,roomId);
+            return new Booking(startDate, endDate, roomId);
         }
 
         public bool OverlapsWith(Booking other)
@@ -42,7 +36,7 @@ namespace HotelBooking.Domain
             return StartDate < other.EndDate && EndDate > other.StartDate;
         }
 
-      
+
 
 
 

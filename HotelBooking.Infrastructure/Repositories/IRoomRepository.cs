@@ -1,4 +1,5 @@
-﻿using System;
+﻿using HotelBooking.Domain.Entities;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -11,5 +12,6 @@ namespace HotelBooking.Infrastructure.Repositories
         Room GetById(Guid id);
         List<Room> GetAllRoom();
         void Add(Room room);
+        List<Booking> GetRoomBookings(Guid roomId);
     }
 }

@@ -1,4 +1,8 @@
 ﻿
+using HotelBooking.Application.DTos;
+using HotelBooking.Domain;
+using HotelBooking.Domain.Entities;
+using HotelBooking.Infrastructure.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -31,22 +35,16 @@ namespace HotelBooking.Application.Services
             return booking.Id;
         }
 
-        public Guid CreateRoom(string name, int capacity)
+        public Guid CreateRoom(CreateRoomRequest createRoom)
         {
-            var room = new Room
-            {
-                Id = Guid.NewGuid(),
-                Name = name,
-                Capacity = capacity
-            };
-
+            var room = new Room( Guid.NewGuid(), createRoom.Name, createRoom.Capacity);
             _roomRepository.Add(room);
             return room.Id;
         }
 
         public List<Room> GetAllRooms()
         {
-            return _roomRepository.get();
+            return _roomRepository.GetAllRoom();
         }
 
         public List<Booking> GetRoomBookings(Guid roomId)

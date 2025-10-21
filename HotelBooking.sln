@@ -21,6 +21,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HotelBooking.Application", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HotelBooking.Infrastructure", "HotelBooking.Infrastructure\HotelBooking.Infrastructure.csproj", "{562D25BC-6226-489E-A31D-DAE8682E4477}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Test", "Test", "{6B5C2750-BF49-4B10-927C-7AF452871B88}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HotelBooking.Tests", "HotelBooking.Test\HotelBooking.Tests.csproj", "{5E87A9E7-6008-401C-8141-D28166BAD637}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -43,6 +47,10 @@ Global
 		{562D25BC-6226-489E-A31D-DAE8682E4477}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{562D25BC-6226-489E-A31D-DAE8682E4477}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{562D25BC-6226-489E-A31D-DAE8682E4477}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5E87A9E7-6008-401C-8141-D28166BAD637}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5E87A9E7-6008-401C-8141-D28166BAD637}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5E87A9E7-6008-401C-8141-D28166BAD637}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5E87A9E7-6008-401C-8141-D28166BAD637}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -56,6 +64,7 @@ Global
 		{6589E025-1569-417F-93D7-34437079F96A} = {B19A6EFA-AC26-439D-B8B1-C668911B922E}
 		{5F4DB080-75F1-44CE-BC8F-7D22FED6EC7A} = {5CFFE909-C78B-4705-9E8F-8A8B694966F8}
 		{562D25BC-6226-489E-A31D-DAE8682E4477} = {905A4674-68CD-4C76-8A23-4CAE40A8443B}
+		{5E87A9E7-6008-401C-8141-D28166BAD637} = {6B5C2750-BF49-4B10-927C-7AF452871B88}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {9E24D7C2-89F1-4D3E-9DC9-473980F22D9E}
