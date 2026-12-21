@@ -1,20 +1,7 @@
-﻿using System.ComponentModel.DataAnnotations;
-
-namespace HotelBooking.Domain.Entities
+﻿namespace HotelBooking.Domain.Entities
 {
     public class Booking
     {
-     
-        public Guid Id { get; private set; }
-        public DateTime StartDate { get; private set; }
-        public DateTime EndDate { get; private set; }
-        public Guid RoomId { get; private set; }
-
-        public Booking()
-        {
-
-        }
-
         public Booking(DateTime startDate, DateTime endDate, Guid roomId)
         {
             Id = Guid.NewGuid();
@@ -22,6 +9,11 @@ namespace HotelBooking.Domain.Entities
             EndDate = endDate;
             RoomId = roomId;
         }
+
+        public Guid Id { get; private set; }
+        public DateTime StartDate { get; private set; }
+        public DateTime EndDate { get; private set; }
+        public Guid RoomId { get; private set; }
 
         public static Booking Create(DateTime startDate, DateTime endDate, Guid roomId)
         {
@@ -31,14 +23,10 @@ namespace HotelBooking.Domain.Entities
             return new Booking(startDate, endDate, roomId);
         }
 
+        // A booking that starts on the day another one ends does not overlap it.
         public bool OverlapsWith(Booking other)
         {
             return StartDate < other.EndDate && EndDate > other.StartDate;
         }
-
-
-
-
-
     }
 }

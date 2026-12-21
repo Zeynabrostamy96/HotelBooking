@@ -1,13 +1,7 @@
-﻿
-using HotelBooking.Application.DTos;
-using HotelBooking.Domain;
+﻿using HotelBooking.Application.Abstractions;
+using HotelBooking.Application.Dtos;
+using HotelBooking.Application.Exceptions;
 using HotelBooking.Domain.Entities;
-using HotelBooking.Infrastructure.Repositories;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace HotelBooking.Application.Services
 {
@@ -20,37 +14,36 @@ namespace HotelBooking.Application.Services
             _roomRepository = roomRepository;
         }
 
+        public Guid CreateRoom(CreateRoomRequest request)
+        {
+            var room = new Room(Guid.NewGuid(), request.Name, request.Capacity);
+            _roomRepository.Add(room);
+            return room.Id;
+        }
+
+        public Room GetRoom(Guid roomId)
+        {
+            return _roomRepository.GetById(roomId) ?? throw new RoomNotFoundException(roomId);
+        }
+
+        public IReadOnlyList<Room> GetAllRooms()
+        {
+            return _roomRepository.GetAll();
+        }
+
         public Guid BookRoom(Guid roomId, DateTime startDate, DateTime endDate)
         {
-            var room = _roomRepository.GetById(roomId);
-            if (room == null)
-                throw new Exception("Room not found");
+            var room = GetRoom(roomId);
 
- 
             var booking = Booking.Create(startDate, endDate, roomId);
-
-           
             room.AddBooking(booking);
 
             return booking.Id;
         }
 
-        public Guid CreateRoom(CreateRoomRequest createRoom)
+        public IReadOnlyCollection<Booking> GetRoomBookings(Guid roomId)
         {
-            var room = new Room( Guid.NewGuid(), createRoom.Name, createRoom.Capacity);
-            _roomRepository.Add(room);
-            return room.Id;
-        }
-
-        public List<Room> GetAllRooms()
-        {
-            return _roomRepository.GetAllRoom();
-        }
-
-        public List<Booking> GetRoomBookings(Guid roomId)
-        {
-            var room = _roomRepository.GetById(roomId);
-            return room.Bookings.ToList();
+            return GetRoom(roomId).Bookings;
         }
     }
 }

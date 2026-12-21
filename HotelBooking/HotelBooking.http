@@ -1,6 +1,22 @@
 @HotelBooking_HostAddress = http://localhost:5191
+@roomId = paste-a-room-id-here
 
-GET {{HotelBooking_HostAddress}}/weatherforecast/
+### Create a room
+POST {{HotelBooking_HostAddress}}/Rooms
+Content-Type: application/json
+
+{ "name": "Room 101", "capacity": 2 }
+
+### List all rooms
+GET {{HotelBooking_HostAddress}}/Rooms
 Accept: application/json
 
-###
+### Book a room
+POST {{HotelBooking_HostAddress}}/Rooms/{{roomId}}/book
+Content-Type: application/json
+
+{ "startDate": "2025-10-01", "endDate": "2025-10-05" }
+
+### List the bookings of a room
+GET {{HotelBooking_HostAddress}}/Rooms/{{roomId}}/bookings
+Accept: application/json
